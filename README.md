@@ -3,7 +3,7 @@
 ![AUREON Doubler • Vocal Doubler VST3](assets/hero.png)
 
 <p align="center">
-  <a href="https://github.com/meucoz7/AUREON-Doubler/releases/tag/v0.6.0"><img alt="v0.6.0" src="https://img.shields.io/badge/AUREON-v0.6.0-8ff1d4?style=flat-square"></a>
+  <a href="https://github.com/meucoz7/AUREON-Doubler/releases"><img alt="v0.6.2" src="https://img.shields.io/badge/AUREON-v0.6.2-8ff1d4?style=flat-square"></a>
   <img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-92ddff?style=flat-square">
   <img alt="VST3" src="https://img.shields.io/badge/VST3-24_bit_WAV-b9aeff?style=flat-square">
   <a href="LICENSE"><img alt="AGPL-3.0" src="https://img.shields.io/badge/license-AGPL_3.0-8ff1d4?style=flat-square"></a>
@@ -53,6 +53,6 @@
 
 [Сборка из исходников](BUILD.md) · [Канал обновлений (RU)](UPDATES.ru.md) · [Issues](https://github.com/meucoz7/AUREON-Doubler/issues)
 
-Нашёл ошибку? Укажи версию Windows, DAW, частоту дискретизации и шаги для воспроизведения. Вокал обрабатывается локально. В версии 0.6.0 обновления доступны через GitHub Releases.
+Нашёл ошибку? Укажи версию Windows, DAW, частоту дискретизации и шаги для воспроизведения. Вокал обрабатывается локально. В версии 0.6.2 обновления доступны через GitHub Releases.
 
 © 2026 [meucoz7](https://github.com/meucoz7) · [AGPL-3.0-only](LICENSE) · [JUCE 8.0.6](JUCE-LICENSE.md)

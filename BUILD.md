@@ -1,4 +1,4 @@
-# Build AUREON Doubler 0.6.0
+# Build AUREON Doubler 0.6.2
 
 Open an x64 Developer Command Prompt for Visual Studio 2022 with the C++ build tools, Windows SDK, CMake, Ninja, Git and .NET Framework 4.8. Run from the repository root.
 

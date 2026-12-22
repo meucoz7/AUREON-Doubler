@@ -10,9 +10,9 @@ using System.Runtime.InteropServices;
 using Microsoft.Win32;
 [assembly: AssemblyTitle("AUREON Doubler Setup")]
 [assembly: AssemblyCompany("AUREON")]
-[assembly: AssemblyVersion("0.6.0.0")]
+[assembly: AssemblyVersion("0.6.2.0")]
 class Setup:Form{
- const string product="AUREON Doubler", version="0.6.0";
+ const string product="AUREON Doubler", version="0.6.2";
  const string key=@"Software\Microsoft\Windows\CurrentVersion\Uninstall\AUREON Doubler";
  static string home=Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
  static string folder=Path.Combine(home,@"Programs\Common\VST3\AUREON Doubler.vst3");
@@ -25,14 +25,18 @@ class Setup:Form{
  Color ice=Color.FromArgb(146,221,255),mint=Color.FromArgb(123,245,206),dim=Color.FromArgb(159,175,199),white=Color.FromArgb(237,245,255);
  float time=0;Timer timer=new Timer();
  string L(string a,string b){return ru?a:b;}
+ protected override void Dispose(bool disposing){
+  if(disposing)timer.Dispose();
+  base.Dispose(disposing);
+ }
  Setup(bool uninstall){
   Text=product+" Setup";remove=uninstall;DoubleBuffered=true;FormBorderStyle=FormBorderStyle.None;StartPosition=FormStartPosition.CenterScreen;
   ClientSize=new Size(770,470);BackColor=Color.FromArgb(9,12,21);AutoScaleMode=AutoScaleMode.None;
   Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);KeyPreview=true;
   timer.Interval=36;timer.Tick+=delegate{time+=.036f;Invalidate(new Rectangle(0,60,395,406));};timer.Start();
  }
- void label(Graphics g,string text,int x,int y,int w,int h,float size,Color c,bool bold=false,bool center=false){
-  using(var f=new Font(bold?"Bahnschrift":"Segoe UI",size,bold?FontStyle.Bold:FontStyle.Regular,GraphicsUnit.Pixel))
+ void label(Graphics g,string text,int x,int y,int w,int h,float size,Color c,bool bold=false,bool center=false,bool control=false){
+  using(var f=new Font(control||bold?"Segoe UI Semibold":"Segoe UI",size,FontStyle.Regular,GraphicsUnit.Pixel))
   using(var brush=new SolidBrush(c))
   using(var sf=new StringFormat()){sf.Alignment=center?StringAlignment.Center:StringAlignment.Near;sf.LineAlignment=StringAlignment.Center;sf.Trimming=StringTrimming.EllipsisCharacter;g.DrawString(text,f,brush,new RectangleF(x,y,w,h),sf);}
  }
@@ -43,7 +47,7 @@ class Setup:Form{
    using(var fill=new SolidBrush(Color.FromArgb(hot?55:27,color)))g.FillPath(fill,p);
    using(var pen=new Pen(Color.FromArgb(hot?240:143,color),1.2f))g.DrawPath(pen,p);
   }
-  label(g,text,b.X,b.Y,b.Width,b.Height,b.Height>40?17:13,color,false,true);
+  label(g,text,b.X,b.Y,b.Width,b.Height,b.Height>40?17:14,color,false,true,true);
  }
  protected override void OnPaint(PaintEventArgs ev){
   Graphics g=ev.Graphics;g.SmoothingMode=SmoothingMode.AntiAlias;g.TextRenderingHint=System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
@@ -81,7 +85,7 @@ class Setup:Form{
   label(g,error.Length>0?error:L("Папка VST3 текущего пользователя","Current user's VST3 folder"),424,270,309,42,14,error.Length>0?Color.LightSalmon:dim);
   label(g,@"%LOCALAPPDATA%\Programs\Common\VST3",424,309,326,31,13,ice);
   button(g,action,done?L("Закрыть","Close"):working?L("Подожди…","Working…"):remove?L("Удалить плагин","Uninstall plugin"):File.Exists(dll)?L("Обновить плагин","Update plugin"):L("Установить","Install"),remove?Color.LightSalmon:mint);
-  if(!done&&File.Exists(dll))label(g,remove?L("Назад","Back"):L("Удалить плагин","Uninstall plugin"),del.X,del.Y,del.Width,del.Height,13,del.Contains(hover)?ice:dim,false,true);
+  if(!done&&File.Exists(dll))label(g,remove?L("Назад","Back"):L("Удалить плагин","Uninstall plugin"),del.X,del.Y,del.Width,del.Height,14,del.Contains(hover)?ice:dim,false,true,true);
  }
  protected override void OnMouseDown(MouseEventArgs e){
   if(e.Button!=MouseButtons.Left)return;

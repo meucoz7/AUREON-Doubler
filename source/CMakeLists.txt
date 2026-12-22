@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(Aureon VERSION 0.6.0)
+project(Aureon VERSION 0.6.2)
 set(CMAKE_CXX_STANDARD 17)
 add_subdirectory(JUCE)
 juce_add_plugin(Doubler COMPANY_NAME AUREON PLUGIN_MANUFACTURER_CODE Aure PLUGIN_CODE Adbl FORMATS VST3 PRODUCT_NAME "AUREON Doubler" VST3_CATEGORIES Fx Pitch Shift)

@@ -127,7 +127,7 @@ struct Proc:AudioProcessor{
  }
 };
 
-const Colour ice(0xff91e7ff),mint(0xff7cf5c9),lilac(0xffc1a7ff),paper(0xfff0f5ff),dim(0xff99a8bf),dark(0xff0a0d16);
+const Colour ice(0xff91e7ff),mint(0xff7cf5c9),lilac(0xffc1a7ff),paper(0xfff0f5ff),dim(0xffa3afbf),dark(0xff0a0d16);
 struct UI:AudioProcessorEditor,Timer,FileDragAndDropTarget{
  ReleaseCheck updates;
  Proc& p; Settings& s;std::unique_ptr<FileChooser> picker; std::future<std::shared_ptr<Bank>> job;
@@ -160,16 +160,30 @@ struct UI:AudioProcessorEditor,Timer,FileDragAndDropTarget{
   int m=p.mode;auto accent=rec?Colour(0xffff91ad):done?mint:ice;
   areas.fill(R());
   auto txt=[&](R b,String str,float size,Colour c,int align=36,bool bold=false){
-   g.setColour(c);g.setFont(Font(FontOptions(bold?"Bahnschrift":"Segoe UI",size,bold?Font::bold:Font::plain)));g.drawText(str,b,Justification(align),true);
+   const bool wordmark=str=="A U R E O N";
+   const float height=bold?size+1.5f:size+2.f;
+   Font f(FontOptions("Segoe UI",wordmark?"Bold":bold?"Semibold":"Regular",height));
+   if(!str.isEmpty()&&b.getWidth()>0){
+    const auto width=GlyphArrangement::getStringWidth(f,str);
+    if(width>b.getWidth())f.setHorizontalScale(jmax(.93f,b.getWidth()/width));
+   }
+   g.setColour(c);g.setFont(f);g.drawText(str,b,Justification(align),true);
   };
   auto glow=[&](float x,float y,float r,Colour c){
    g.setGradientFill(ColourGradient(c,x,y,c.withAlpha(0.f),x+r,y,true));g.fillEllipse(x-r,y-r,2*r,2*r);
+  };
+  auto buttonText=[&](R b,const String& title,float size,Colour colour){
+   if(title.isEmpty())return;
+   Font f(FontOptions("Segoe UI","Semibold",size+3.f));
+   float width=GlyphArrangement::getStringWidth(f,title);
+   if(width>b.getWidth())f.setHorizontalScale(b.getWidth()/width);
+   g.setColour(colour);g.setFont(f);g.drawText(title,b,Justification::centred,false);
   };
   auto pill=[&](int i,R b,String title,bool on=false,Colour c=ice,float size=16.f){
    areas[i]=b;float rad=b.getHeight()*.49f;
    g.setColour(on?c.withAlpha(.125f):hover==i?Colour(0xff1a2333):Colour(0xff0e111c));g.fillRoundedRectangle(b,rad);
    g.setColour(c.withAlpha(on?.68f:hover==i?.5f:.2f));g.drawRoundedRectangle(b.reduced(.6f),rad,1.05f);
-   txt(b.reduced(5,0),title,size,on||hover==i?c:paper);
+   buttonText(b.reduced(7,0),title,size,on||hover==i?c:paper);
   };
   auto arrow=[&](float x,float y,bool up){g.setColour(dim);float h=up?-3.f:3.f;g.drawLine(x-4,y,x,y+h,1.3f);g.drawLine(x,y+h,x+4,y,1.3f);};
   g.fillAll(Colour(0xff080a11));
@@ -190,7 +204,7 @@ struct UI:AudioProcessorEditor,Timer,FileDragAndDropTarget{
   for(int j=0;j<3;j++){g.setColour(j==1?mint:ice);g.drawLine(24+j*5,42,32+j*5,25,2.4f);}
   txt({53,16,130,35},"A U R E O N",17,paper,33,true);
   txt({181,16,150,35},"Doubler",19,paper,36,true);glow(cx,55,7,accent.withAlpha(.29f));g.setColour(accent);g.fillEllipse(cx-2,53,4,4);
-  areas[13]={442,14,52,40};txt(areas[13],String::fromUTF8("Папка"),15,hover==13?ice:dim,36);
+  areas[13]={442,14,52,40};buttonText(areas[13],String::fromUTF8("Папка"),15,hover==13?ice:paper);
   g.setColour(dim.withAlpha(.8f));g.drawRoundedRectangle(420,29,16,11,2,1.2f);g.drawLine(421,27,428,27,1.3f);
   areas[13]={410,14,89,40};if(!pane){
    float radius=102.f+(over?9.f:0.f);
@@ -344,7 +358,7 @@ struct UI:AudioProcessorEditor,Timer,FileDragAndDropTarget{
    String layers=String(s.doubles)+String::fromUTF8(s.doubles==1?" дабл":" дабла");
    if(s.interval!=5)layers+=" + "+intervals[s.interval];
    String name=j==0?String::fromUTF8("Вокал"):j==1?layers:String::fromUTF8("Тон   ")+keys[s.key];
-   pill(id,b,"",id==pane,ice,15);txt(b.reduced(8,0).withTrimmedRight(13),name,15,id==pane?ice:paper);
+   pill(id,b,"",id==pane,ice,15);buttonText(b.reduced(8,0).withTrimmedRight(17),name,15.5f,id==pane?ice:paper);
    arrow(b.getRight()-18,b.getCentreY()+1,id!=pane);
   }
  }

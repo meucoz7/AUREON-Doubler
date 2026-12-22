@@ -2,7 +2,7 @@
 #pragma once
 #include <future>
 struct ReleaseCheck {
- static String version(){return "0.6.0";}
+ static String version(){return "0.6.2";}
  static int64 number(String v){
   auto parts=StringArray::fromTokens(v,".",String());
   if(parts.size()!=3)return -1;

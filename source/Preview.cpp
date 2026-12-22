@@ -4,6 +4,11 @@
 int main(int argc,char** argv){
  if(argc<2)return 2;
  ScopedJuceInitialiser_GUI setup;
+ if(argc>2 && String(argv[2])=="fonts"){
+  Font f(FontOptions("Segoe UI","Semibold",19.f));
+  std::cout<<f.getAvailableStyles().joinIntoString(", ")<<" / "<<f.getTypefacePtr()->getStyle()<<std::endl;
+  return 0;
+ }
  Proc p;
 if(argc>2 && String(argv[2])=="test"){
   auto dest=File::getCurrentWorkingDirectory().getChildFile(String(argv[1]));dest.createDirectory();
@@ -36,7 +41,8 @@ if(argc>2 && String(argv[2])=="test"){
  a->paths.add("L");a->paths.add("R");a->paths.add("H");a->result.key=18;
  a->src.resize(48000);
  UI view(p);view.tick=1.6f;
- if(argc>2){view.pane=65; for(int j=0;j<100&&view.updates.pending.valid();j++){Thread::sleep(50);view.updates.poll();}
+ if(argc>3 && String(argv[2])=="pane"){view.pane=String(argv[3]).getIntValue();view.s.doubles=4;a->cfg.doubles=4;a->paths.add("L2");a->paths.add("R2");}
+ else if(argc>2){view.pane=65; for(int j=0;j<100&&view.updates.pending.valid();j++){Thread::sleep(50);view.updates.poll();}
  if(argc>3&&view.updates.latest!=String(argv[3]))return 5;
  if(argc>4&&(view.updates.notify!=(String(argv[4])=="yes")))return 6;}
  Image img=view.createComponentSnapshot(view.getLocalBounds(),true,2.f);

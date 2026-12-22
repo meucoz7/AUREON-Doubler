@@ -3,7 +3,7 @@
 ![AUREON Doubler • Vocal Doubler VST3](assets/hero.png)
 
 <p align="center">
-  <a href="https://github.com/meucoz7/AUREON-Doubler/releases/tag/v0.6.0"><img alt="v0.6.0" src="https://img.shields.io/badge/AUREON-v0.6.0-8ff1d4?style=flat-square"></a>
+  <a href="https://github.com/meucoz7/AUREON-Doubler/releases"><img alt="v0.6.2" src="https://img.shields.io/badge/AUREON-v0.6.2-8ff1d4?style=flat-square"></a>
   <img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-92ddff?style=flat-square">
   <img alt="VST3" src="https://img.shields.io/badge/VST3-24_bit_WAV-b9aeff?style=flat-square">
   <a href="LICENSE"><img alt="AGPL-3.0" src="https://img.shields.io/badge/license-AGPL_3.0-8ff1d4?style=flat-square"></a>
