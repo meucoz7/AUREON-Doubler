@@ -1,0 +1,13 @@
+import {readFileSync as read, writeFileSync as write,existsSync} from "node:fs";
+import path from "node:path";
+import {fileURLToPath} from "node:url";
+const root=path.dirname(fileURLToPath(import.meta.url));
+const project=JSON.parse(read(path.join(root,'project.json'),'utf8').replace(/^\uFEFF/,''));
+const dist=path.resolve(process.argv[2]||path.join(root,'../Website/dist'));
+if(!existsSync(path.join(dist,'index.html')))throw Error("Specify the path to Website/dist");
+if(project.preview)throw Error("Remove local preview paths before distributing");
+if(project.site&&(!project.site.startsWith('https://')||/[?#@\s]/.test(project.site)))throw Error("Use a public HTTPS base URL");
+if(!project.github.startsWith('https://github.com/'))throw Error("Invalid GitHub link");
+if(project.wallet&&(!project.network||/\s/.test(project.wallet)))throw Error("Check network and wallet");
+write(path.join(dist,"project.js"),"window.AUREON = "+JSON.stringify(project,null,2)+";\n");
+console.log("Site preferences updated. Rebuild Setup to embed project.json.");
